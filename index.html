@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>کچولوکده • فروشگاه کودکانه شاد</title>
+  <meta name="description" content="داستان‌، ترانه و برگه‌های چاپی شاد برای بچه‌ها. ساده، امن و رنگارنگ." />
+  <meta name="color-scheme" content="light only">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='80'>🎈</text></svg>">
+  <style>
+    :root{
+      --bg: #fffaf3;            /* کرم گرم */
+      --ink:#232325;            /* متن تیره */
+      --brand:#ff7ab6;          /* صورتی */
+      --brand-dark:#ff4d9b;     /* صورتی تیره */
+      --accent:#6dd3ff;         /* آبی آسمانی */
+      --accent-2:#ffd76d;       /* آفتابی */
+      --shadow: 0 10px 30px rgba(0,0,0,.07);
+      --radius: 18px;
+      --max: 1000px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0; font-family: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", Arial;
+      color:var(--ink); background:var(--bg);
+      line-height:1.8; letter-spacing:.1px;
+    }
+    a{ color:inherit; text-decoration: none; }
+
+    .wrap{ max-width: var(--max); margin-inline:auto; padding: 24px; }
+
+    /* Header */
+    header{ position: sticky; top:0; backdrop-filter: blur(8px); background: color-mix(in oklab, var(--bg) 80%, white); border-bottom:1px solid #eee; z-index:9 }
+    .nav{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand{ display:flex; gap:12px; align-items:center; font-weight:800; font-size:20px; }
+    .brand .logo{ width:44px; height:44px; border-radius:12px; background: linear-gradient(135deg, var(--brand), var(--accent)); display:grid; place-items:center; box-shadow: var(--shadow); }
+    .brand .logo span{ font-size:26px; }
+    .menu a{ padding:10px 14px; border-radius: 999px; }
+    .menu a:hover{ background:#fff; box-shadow: var(--shadow); }
+
+    /* Hero */
+    .hero{ display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center; padding-top:24px; }
+    .tag{ display:inline-flex; gap:8px; align-items:center; background:#fff; border:1px solid #eee; padding:6px 12px; border-radius:999px; box-shadow: var(--shadow); font-size:14px; }
+    h1{ font-size: clamp(28px, 4vw + 8px, 52px); line-height:1.2; margin:10px 0 12px; }
+    .lead{ font-size: 18px; opacity:.9; }
+    .cta-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius: 999px; font-weight:700; border:2px solid transparent; transition:.2s transform ease; }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{ background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); color:white; box-shadow: var(--shadow); }
+    .btn-outline{ background:#fff; border-color:#eee; }
+
+    .hero-card{ background:#fff; border:1px solid #eee; border-radius: var(--radius); padding:18px; box-shadow: var(--shadow); position:relative; overflow:hidden; }
+    .hero-card .cover{ aspect-ratio: 4/3; width:100%; border-radius: 12px; object-fit:cover; }
+    .sticker{ position:absolute; top:12px; left:12px; background: var(--accent-2); padding:6px 10px; border-radius: 10px; font-weight:800; box-shadow: var(--shadow); }
+
+    /* Sections */
+    section{ padding-block: 40px; }
+    h2{ font-size: clamp(24px, 2.2vw + 10px, 36px); margin:0 0 10px; }
+    .grid-3{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    .card{ background:#fff; border:1px solid #eee; border-radius: var(--radius); padding:18px; box-shadow: var(--shadow); }
+
+    .features .icon{ font-size:28px; }
+
+    .product{ display:grid; grid-template-columns: 1fr 1fr; gap:22px; align-items:center; }
+    .price{ font-size:28px; font-weight:800; }
+    .pill{ display:inline-block; padding:4px 10px; border-radius:999px; background:#eef9f0; color:#21643b; font-weight:700; font-size:13px; }
+    .gallery{ display:grid; grid-template-columns: repeat(3,1fr); gap:10px; }
+    .gallery img{ aspect-ratio:1/1; width:100%; object-fit:cover; border-radius:10px; border:1px solid #eee; }
+
+    .testis{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+    .t{ background:#fff; border:1px solid #eee; padding:16px; border-radius: 16px; box-shadow: var(--shadow); }
+
+    .faq details{ background:#fff; border:1px solid #eee; padding:14px 16px; border-radius:14px; box-shadow: var(--shadow); }
+    .faq summary{ cursor:pointer; font-weight:700; }
+    .faq details + details{ margin-top:12px; }
+
+    footer{ margin-top: 30px; border-top:1px dashed #e8e8e8; padding-block: 22px; font-size:14px; opacity:.8; text-align:center; }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .product{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .testis{ grid-template-columns: 1fr; }
+      .gallery{ grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>🎈</span></div>
+        <span>کچولوکده</span>
+      </div>
+      <nav class="menu" aria-label="ناوبری اصلی">
+        <a href="#about">درباره</a>
+        <a href="#product">فروشگاه</a>
+        <a href="#faq">سؤال‌های پرتکرار</a>
+        <a href="#contact">تماس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="tag">✨ بامزه • امن • مناسبِ کودک</span>
+        <h1>داستان، ترانه و برگه‌های چاپی که بچه‌ها عاشقش می‌شن</h1>
+        <p class="lead">مناسب ۳ تا ۸ سال. دانلود فوری، چاپ آسان و رنگ‌های شاد. متن‌های ساده و دوست‌داشتنی.</p>
+        <div class="cta-row">
+          <!-- لینک گام‌رودِ خودتان را جایگزین کنید -->
+          <a class="btn btn-primary" href="https://gumroad.com/" target="_blank" rel="noopener">خرید از گام‌رود</a>
+          <!-- لینک پی‌پالِ خودتان را جایگزین کنید (اختیاری) -->
+          <a class="btn btn-outline" href="https://www.paypal.com/paypalme/" target="_blank" rel="noopener">پرداخت با PayPal</a>
+        </div>
+        <p style="opacity:.8; font-size:13px; margin-top:8px;">دانلود آنی • پرداخت امن • ضمانت بازگشت وجه تا ۷ روز</p>
+      </div>
+      <aside class="hero-card" aria-label="محصول ویژه">
+        <span class="sticker">جدید!</span>
+        <img class="cover" src="https://images.unsplash.com/photo-1542000551502-7c01a7d1d1b3?q=80&w=1200&auto=format&fit=crop" alt="کتاب و مداد‌رنگی‌های رنگارنگ روی میز" />
+        <div style="margin-top:10px">
+          <strong>ویژه:</strong> بسته چاپی «روتین صبح رنگین‌کمانی» (A4 و US Letter)
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT / FEATURES -->
+    <section id="about" class="features">
+      <h2>برای والدینِ پرمشغله و بچه‌های شاد</h2>
+      <div class="grid-3">
+        <div class="card"><div class="icon">🎨</div><strong>تصاویر زنده و شفاف</strong><br>آرت‌ورک بامزه و پرکنتراست برای صفحه‌نمایش و چاپ.</div>
+        <div class="card"><div class="icon">🔤</div><strong>کلمات ساده</strong><br>مناسب شروع یادگیری خواندن برای کوچولوها.</div>
+        <div class="card"><div class="icon">🧩</div><strong>آماده برای استفاده</strong><br>پرینت در خانه یا استفاده دیجیتال — بدون نرم‌افزار اضافه.</div>
+      </div>
+    </section>
+
+    <!-- PRODUCT -->
+    <section id="product" class="product">
+      <div>
+        <span class="pill">دانلود دیجیتال</span>
+        <h2>بسته چاپی روتین صبح رنگین‌کمانی</h2>
+        <p>عادت‌های صبح را با سرگرمی یاد بدهید: مسواک، لباس، صبحانه و… شامل چک‌لیست، برچسب و صفحه‌های رنگ‌آمیزی.</p>
+        <div class="price">۶٫۹۹ دلار</div>
+        <div class="cta-row" style="margin-top:8px">
+          <a class="btn btn-primary" href="https://gumroad.com/" target="_blank" rel="noopener">خرید و دانلود</a>
+          <a class="btn btn-outline" href="#preview">پیش‌نمایش صفحات</a>
+        </div>
+        <ul>
+          <li>فایل PDF در اندازه‌های A4 و US Letter</li>
+          <li>۶ صفحه رنگ‌آمیزی + ۲ چک‌لیست + ۲۴ مینی‌استیکر</li>
+          <li>مجوز استفاده شخصی/کلاس — فروش مجدد مجاز نیست</li>
+        </ul>
+      </div>
+      <div>
+        <div id="preview" class="gallery" aria-label="تصاویر پیش‌نمایش">
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=800&auto=format&fit=crop" alt="پیش‌نمایش برگه چاپی ۱" />
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop" alt="پیش‌نمایش برگه چاپی ۲" />
+          <img src="https://images.unsplash.com/photo-1546776310-eef45dd6d63c?q=80&w=800&auto=format&fit=crop" alt="پیش‌نمایش برگه چاپی ۳" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section aria-label="نظرات">
+      <h2>مورد علاقه کوچولوهای یادگیر</h2>
+      <div class="testis">
+        <div class="t">«دختر ۵ ساله‌م هر صبح خودش سراغ چک‌لیست رنگین‌کمانی میاد. عالیه!» — سارا</div>
+        <div class="t">«خونه پرینت کردم و خیلی تمیز شد. روتین صبحمون بهتر شد.» — دانیال</div>
+        <div class="t">«ساده و رنگی، مناسب مهدکودک ماست.» — لیلا</div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+      <h2>سؤال‌های پرتکرار</h2>
+      <details>
+        <summary>چطور فایل‌ها را دریافت می‌کنم؟</summary>
+        <div>بلافاصله بعد از خرید، لینک دانلود نمایش داده می‌شود و به ایمیل‌تان هم ارسال می‌گردد. فایل‌های PDF روی همه دستگاه‌ها باز می‌شوند.</div>
+      </details>
+      <details>
+        <summary>می‌توانم در کلاس استفاده کنم؟</summary>
+        <div>بله، استفاده شخصی و در کلاس مجاز است. بازفروش یا توزیع عمومی مجاز نیست.</div>
+      </details>
+      <details>
+        <summary>بازگشت وجه دارید؟</summary>
+        <div>بله — اگر راضی نبودید تا ۷ روز با ما ایمیل بزنید تا پیگیری کنیم.</div>
+      </details>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>تماس</h2>
+      <p>ایمیل: <a href="mailto:hello@koochoolookadeh.example">hello@koochoolookadeh.example</a></p>
+      <p>اینستاگرام: <a href="https://instagram.com/" target="_blank" rel="noopener">@koochoolookadeh</a></p>
+    </section>
+
+    <footer>
+      © <span id="y"></span> کچولوکده • همه حقوق محفوظ است • <a href="#">حریم خصوصی</a>
+    </footer>
+  </main>
+
+  <script>
+    // سال جاری
+    document.getElementById('y').textContent = new Date().getFullYear().toLocaleString('fa-IR');
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>کچولوکده • فروشگاه کودکانه شاد</title>
+  <meta name="description" content="داستان‌، ترانه و برگه‌های چاپی شاد برای بچه‌ها. ساده، امن و رنگارنگ." />
+  <meta name="color-scheme" content="light only">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='80'>🎈</text></svg>">
+  <style>
+    :root{
+      --bg: #fffaf3;            /* کرم گرم */
+      --ink:#232325;            /* متن تیره */
+      --brand:#ff7ab6;          /* صورتی */
+      --brand-dark:#ff4d9b;     /* صورتی تیره */
+      --accent:#6dd3ff;         /* آبی آسمانی */
+      --accent-2:#ffd76d;       /* آفتابی */
+      --shadow: 0 10px 30px rgba(0,0,0,.07);
+      --radius: 18px;
+      --max: 1000px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0; font-family: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", Arial;
+      color:var(--ink); background:var(--bg);
+      line-height:1.8; letter-spacing:.1px;
+    }
+    a{ color:inherit; text-decoration: none; }
+
+    .wrap{ max-width: var(--max); margin-inline:auto; padding: 24px; }
+
+    /* Header */
+    header{ position: sticky; top:0; backdrop-filter: blur(8px); background: color-mix(in oklab, var(--bg) 80%, white); border-bottom:1px solid #eee; z-index:9 }
+    .nav{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand{ display:flex; gap:12px; align-items:center; font-weight:800; font-size:20px; }
+    .brand .logo{ width:44px; height:44px; border-radius:12px; background: linear-gradient(135deg, var(--brand), var(--accent)); display:grid; place-items:center; box-shadow: var(--shadow); }
+    .brand .logo span{ font-size:26px; }
+    .menu a{ padding:10px 14px; border-radius: 999px; }
+    .menu a:hover{ background:#fff; box-shadow: var(--shadow); }
+
+    /* Hero */
+    .hero{ display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center; padding-top:24px; }
+    .tag{ display:inline-flex; gap:8px; align-items:center; background:#fff; border:1px solid #eee; padding:6px 12px; border-radius:999px; box-shadow: var(--shadow); font-size:14px; }
+    h1{ font-size: clamp(28px, 4vw + 8px, 52px); line-height:1.2; margin:10px 0 12px; }
+    .lead{ font-size: 18px; opacity:.9; }
+    .cta-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius: 999px; font-weight:700; border:2px solid transparent; transition:.2s transform ease; }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{ background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); color:white; box-shadow: var(--shadow); }
+    .btn-outline{ background:#fff; border-color:#eee; }
+
+    .hero-card{ background:#fff; border:1px solid #eee; border-radius: var(--radius); padding:18px; box-shadow: var(--shadow); position:relative; overflow:hidden; }
+    .hero-card .cover{ aspect-ratio: 4/3; width:100%; border-radius: 12px; object-fit:cover; }
+    .sticker{ position:absolute; top:12px; left:12px; background: var(--accent-2); padding:6px 10px; border-radius: 10px; font-weight:800; box-shadow: var(--shadow); }
+
+    /* Sections */
+    section{ padding-block: 40px; }
+    h2{ font-size: clamp(24px, 2.2vw + 10px, 36px); margin:0 0 10px; }
+    .grid-3{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    .card{ background:#fff; border:1px solid #eee; border-radius: var(--radius); padding:18px; box-shadow: var(--shadow); }
+
+    .features .icon{ font-size:28px; }
+
+    .product{ display:grid; grid-template-columns: 1fr 1fr; gap:22px; align-items:center; }
+    .price{ font-size:28px; font-weight:800; }
+    .pill{ display:inline-block; padding:4px 10px; border-radius:999px; background:#eef9f0; color:#21643b; font-weight:700; font-size:13px; }
+    .gallery{ display:grid; grid-template-columns: repeat(3,1fr); gap:10px; }
+    .gallery img{ aspect-ratio:1/1; width:100%; object-fit:cover; border-radius:10px; border:1px solid #eee; }
+
+    .testis{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+    .t{ background:#fff; border:1px solid #eee; padding:16px; border-radius: 16px; box-shadow: var(--shadow); }
+
+    .faq details{ background:#fff; border:1px solid #eee; padding:14px 16px; border-radius:14px; box-shadow: var(--shadow); }
+    .faq summary{ cursor:pointer; font-weight:700; }
+    .faq details + details{ margin-top:12px; }
+
+    footer{ margin-top: 30px; border-top:1px dashed #e8e8e8; padding-block: 22px; font-size:14px; opacity:.8; text-align:center; }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .product{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .testis{ grid-template-columns: 1fr; }
+      .gallery{ grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>🎈</span></div>
+        <span>کچولوکده</span>
+      </div>
+      <nav class="menu" aria-label="ناوبری اصلی">
+        <a href="#about">درباره</a>
+        <a href="#product">فروشگاه</a>
+        <a href="#faq">سؤال‌های پرتکرار</a>
+        <a href="#contact">تماس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="tag">✨ بامزه • امن • مناسبِ کودک</span>
+        <h1>داستان، ترانه و برگه‌های چاپی که بچه‌ها عاشقش می‌شن</h1>
+        <p class="lead">مناسب ۳ تا ۸ سال. دانلود فوری، چاپ آسان و رنگ‌های شاد. متن‌های ساده و دوست‌داشتنی.</p>
+        <div class="cta-row">
+          <!-- لینک گام‌رودِ خودتان را جایگزین کنید -->
+          <a class="btn btn-primary" href="https://gumroad.com/" target="_blank" rel="noopener">خرید از گام‌رود</a>
+          <!-- لینک پی‌پالِ خودتان را جایگزین کنید (اختیاری) -->
+          <a class="btn btn-outline" href="https://www.paypal.com/paypalme/" target="_blank" rel="noopener">پرداخت با PayPal</a>
+        </div>
+        <p style="opacity:.8; font-size:13px; margin-top:8px;">دانلود آنی • پرداخت امن • ضمانت بازگشت وجه تا ۷ روز</p>
+      </div>
+      <aside class="hero-card" aria-label="محصول ویژه">
+        <span class="sticker">جدید!</span>
+        <img class="cover" src="https://images.unsplash.com/photo-1542000551502-7c01a7d1d1b3?q=80&w=1200&auto=format&fit=crop" alt="کتاب و مداد‌رنگی‌های رنگارنگ روی میز" />
+        <div style="margin-top:10px">
+          <strong>ویژه:</strong> بسته چاپی «روتین صبح رنگین‌کمانی» (A4 و US Letter)
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT / FEATURES -->
+    <section id="about" class="features">
+      <h2>برای والدینِ پرمشغله و بچه‌های شاد</h2>
+      <div class="grid-3">
+        <div class="card"><div class="icon">🎨</div><strong>تصاویر زنده و شفاف</strong><br>آرت‌ورک بامزه و پرکنتراست برای صفحه‌نمایش و چاپ.</div>
+        <div class="card"><div class="icon">🔤</div><strong>کلمات ساده</strong><br>مناسب شروع یادگیری خواندن برای کوچولوها.</div>
+        <div class="card"><div class="icon">🧩</div><strong>آماده برای استفاده</strong><br>پرینت در خانه یا استفاده دیجیتال — بدون نرم‌افزار اضافه.</div>
+      </div>
+    </section>
+
+    <!-- PRODUCT -->
+    <section id="product" class="product">
+      <div>
+        <span class="pill">دانلود دیجیتال</span>
+        <h2>بسته چاپی روتین صبح رنگین‌کمانی</h2>
+        <p>عادت‌های صبح را با سرگرمی یاد بدهید: مسواک، لباس، صبحانه و… شامل چک‌لیست، برچسب و صفحه‌های رنگ‌آمیزی.</p>
+        <div class="price">۶٫۹۹ دلار</div>
+        <div class="cta-row" style="margin-top:8px">
+          <a class="btn btn-primary" href="https://gumroad.com/" target="_blank" rel="noopener">خرید و دانلود</a>
+          <a class="btn btn-outline" href="#preview">پیش‌نمایش صفحات</a>
+        </div>
+        <ul>
+          <li>فایل PDF در اندازه‌های A4 و US Letter</li>
+          <li>۶ صفحه رنگ‌آمیزی + ۲ چک‌لیست + ۲۴ مینی‌استیکر</li>
+          <li>مجوز استفاده شخصی/کلاس — فروش مجدد مجاز نیست</li>
+        </ul>
+      </div>
+      <div>
+        <div id="preview" class="gallery" aria-label="تصاویر پیش‌نمایش">
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=800&auto=format&fit=crop" alt="پیش‌نمایش برگه چاپی ۱" />
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop" alt="پیش‌نمایش برگه چاپی ۲" />
+          <img src="https://images.unsplash.com/photo-1546776310-eef45dd6d63c?q=80&w=800&auto=format&fit=crop" alt="پیش‌نمایش برگه چاپی ۳" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section aria-label="نظرات">
+      <h2>مورد علاقه کوچولوهای یادگیر</h2>
+      <div class="testis">
+        <div class="t">«دختر ۵ ساله‌م هر صبح خودش سراغ چک‌لیست رنگین‌کمانی میاد. عالیه!» — سارا</div>
+        <div class="t">«خونه پرینت کردم و خیلی تمیز شد. روتین صبحمون بهتر شد.» — دانیال</div>
+        <div class="t">«ساده و رنگی، مناسب مهدکودک ماست.» — لیلا</div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+      <h2>سؤال‌های پرتکرار</h2>
+      <details>
+        <summary>چطور فایل‌ها را دریافت می‌کنم؟</summary>
+        <div>بلافاصله بعد از خرید، لینک دانلود نمایش داده می‌شود و به ایمیل‌تان هم ارسال می‌گردد. فایل‌های PDF روی همه دستگاه‌ها باز می‌شوند.</div>
+      </details>
+      <details>
+        <summary>می‌توانم در کلاس استفاده کنم؟</summary>
+        <div>بله، استفاده شخصی و در کلاس مجاز است. بازفروش یا توزیع عمومی مجاز نیست.</div>
+      </details>
+      <details>
+        <summary>بازگشت وجه دارید؟</summary>
+        <div>بله — اگر راضی نبودید تا ۷ روز با ما ایمیل بزنید تا پیگیری کنیم.</div>
+      </details>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>تماس</h2>
+      <p>ایمیل: <a href="mailto:hello@koochoolookadeh.example">hello@koochoolookadeh.example</a></p>
+      <p>اینستاگرام: <a href="https://instagram.com/" target="_blank" rel="noopener">@koochoolookadeh</a></p>
+    </section>
+
+    <footer>
+      © <span id="y"></span> کچولوکده • همه حقوق محفوظ است • <a href="#">حریم خصوصی</a>
+    </footer>
+  </main>
+
+  <script>
+    // سال جاری
+    document.getElementById('y').textContent = new Date().getFullYear().toLocaleString('fa-IR');
+  </script>
+</body>
+</html>
